@@ -22,7 +22,8 @@ class Client:
         query = {k: v for k, v in params.items() if v is not None}
         query["apiKey"] = self.api_key
         try:
-            return urllib.request.urlopen(f"{BASE}{path}?{urllib.parse.urlencode(query)}", timeout=self.timeout)
+            return urllib.request.urlopen(urllib.request.Request(f"{BASE}{path}?{urllib.parse.urlencode(query)}",
+                                          headers={"User-Agent": "wdc-python-sdk/0.1"}), timeout=self.timeout)
         except urllib.error.HTTPError as e:
             # "from None" keeps the URL, which holds the key, out of tracebacks
             raise WDCError(e.code, e.read(500).decode("utf-8", "replace")) from None
